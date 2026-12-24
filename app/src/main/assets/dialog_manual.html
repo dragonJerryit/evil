@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>使用文档</title>
+    <style>
+        :root {
+            --primary: #5b67f0;
+            --card: #ffffff;
+            --text-main: #1f2937;
+            --text-sub: #6b7280;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { margin: 0; background: transparent; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: var(--text-main); }
+        body { padding: 16px; }
+        .dialog { background: #f7f8fc; border-radius: 28px; overflow: hidden; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); }
+        .header { padding: 20px 20px 10px; }
+        .title { font-size: 22px; font-weight: 700; color: #14306b; }
+        .subtitle { margin-top: 6px; font-size: 12px; color: var(--text-sub); }
+        .scroll { max-height: 70vh; overflow-y: auto; padding: 0 16px 10px; }
+        .section { background: rgba(30, 91, 255, 0.08); border: 1px solid rgba(30, 91, 255, 0.16); border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; }
+        .section-title { font-size: 15px; font-weight: 700; color: #1E5BFF; margin-bottom: 10px; }
+        .param { padding: 10px 0; border-bottom: 1px dashed rgba(30, 91, 255, 0.18); }
+        .param:last-child { border-bottom: none; padding-bottom: 2px; }
+        .param-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+        .param-name { font-size: 14px; font-weight: 700; color: #14306b; }
+        .param-range { font-size: 11px; color: rgba(20, 48, 107, 0.62); text-align: right; flex-shrink: 0; }
+        .param-desc { margin-top: 6px; font-size: 13px; line-height: 1.7; color: #253858; }
+        .param-tip { margin-top: 4px; font-size: 12px; line-height: 1.6; color: rgba(20, 48, 107, 0.66); }
+        .footer { padding: 14px 20px 20px; }
+        .btn { width: 100%; border: none; border-radius: 16px; padding: 15px 16px; font-size: 15px; font-weight: 700; background: #1E5BFF; color: #fff; }
+    </style>
+</head>
+<body>
+<div class="dialog">
+    <div class="header">
+        <div class="title">使用文档</div>
+        <div class="subtitle">悬浮菜单参数详解 · 适用版本 1.02.41 及以上</div>
+    </div>
+    <div class="scroll">
+        <div class="section"><div class="section-title">一、自瞄：开关与基础</div>
+            <div class="param"><div class="param-head"><span class="param-name">自瞄</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">总开关。打开后才会跟踪目标并移动虚拟手指；关闭时只画框不瞄准。</div><div class="param-tip">建议：先开这个，其余参数才有意义。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">按住激发</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">只有物理手指按在「触发区」内时，自瞄才生效；手指抬起就停。</div><div class="param-tip">建议：压枪或实际对枪时建议打开，避免空放和误触。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">压枪</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">开火期间持续向下补偿后坐力，且只在按住触发区时生效。</div><div class="param-tip">建议：配合下面「压枪强度」一起用。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">压枪强度</span><span class="param-range">0 ~ 80 · 默认 0</span></div><div class="param-desc">每帧向下补偿的量，0 等于关闭。数值越大压得越狠。</div><div class="param-tip">建议：从小到大试（10 → 20 → 30），过大会把准心压到地面。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">收敛阈值</span><span class="param-range">0 ~ 100 px · 默认 10</span></div><div class="param-desc">准心与目标的误差小于该值即视为「已对准」：停止拖动，并在「死区保持帧」之后抬手。</div><div class="param-tip">建议：偏小更精准但容易在目标附近反复微调；偏大更干脆但可能停在目标边缘。</div></div>
+        </div>
+        <div class="section"><div class="section-title">二、自瞄：算法模式</div>
+            <div class="param"><div class="param-head"><span class="param-name">算法模式</span><span class="param-range">PID / 贝塞尔 · 默认 PID</span></div><div class="param-desc">PID：每帧按误差做小步修正，像人持续推着准心走，适合稳定跟枪。<br>贝塞尔：每次都重新规划一段曲线，一次走一小段，轨迹更像手拉鼠标，适合拉枪、甩枪。</div><div class="param-tip">建议：跟枪稳用 PID；想掩盖机械感用贝塞尔。</div></div>
+        </div>
+        <div class="section"><div class="section-title">三、自瞄：PID 参数（算法模式 = PID）</div>
+            <div class="param"><div class="param-head"><span class="param-name">Kp</span><span class="param-range">0.01 ~ 1.00 · 默认 0.30</span></div><div class="param-desc">比例项。这一帧想移动的距离 ≈ 误差 × Kp。它是「手感快慢」的总开关。</div><div class="param-tip">建议：追不上就加大；抖动、画圈、过冲就减小。一次改 0.05 左右。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">Ki</span><span class="param-range">0 ~ 0.50 · 默认 0.02</span></div><div class="param-desc">积分项。把历史误差累加起来，专门消除「总是差一点点」的稳态误差。</div><div class="param-tip">建议：默认值通常够用。加大会出现「越描越偏」的漂移感，非必要不要超过 0.10。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">Kd</span><span class="param-range">0 ~ 1.00 · 默认 0.08</span></div><div class="param-desc">微分项。按误差变化的速度做阻尼，用来压住过冲。</div><div class="param-tip">建议：准心冲过目标再回来（画圈）就加大；反应变迟钝就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">采样周期</span><span class="param-range">1 ~ 50 ms · 默认 8</span></div><div class="param-desc">计算误差的时间步长，积分、微分都按它换算。越小越灵敏但更吃性能。</div><div class="param-tip">建议：一般不用改。手机发热掉帧时可适当加大。</div></div>
+        </div>
+        <div class="section"><div class="section-title">四、自瞄：贝塞尔参数（算法模式 = 贝塞尔）</div>
+            <div class="param"><div class="param-head"><span class="param-name">持续时间</span><span class="param-range">5 ~ 100 ms · 默认 30</span></div><div class="param-desc">一段曲线走完的基准时长。程序会按距离放大（实际 200~800 ms），近距离更快、远距离更慢。</div><div class="param-tip">建议：想更干脆就减小，想更柔和就加大。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">曲线弯曲</span><span class="param-range">0.05 ~ 0.50 · 默认 0.30</span></div><div class="param-desc">曲线控制点的偏移比例，越大弧线越弯。</div><div class="param-tip">建议：接近直线用 0.1 左右，喜欢明显弧线拉到 0.4。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">随机幅度</span><span class="param-range">0 ~ 0.50 · 默认 0.10</span></div><div class="param-desc">每次规划路径时的随机扰动，降低「每次都一样」的机械感。</div><div class="param-tip">建议：0 最稳定；0.2 以上看得出随机，但可能影响精度。</div></div>
+        </div>
+        <div class="section"><div class="section-title">五、自瞄：瞄点位置</div>
+            <div class="param"><div class="param-head"><span class="param-name">Y 偏移</span><span class="param-range">−1.5 ~ 1.5 · 默认 0</span></div><div class="param-desc">以检测框高度为单位的垂直偏移：+0.3 表示瞄框中心下方 30%，−0.3 表示上方 30%。<br>多类别模型会按类别分别设置（每个类别一个滑块）。</div><div class="param-tip">建议：想打头就往负数调（例如 −0.25 ~ −0.35，视模型框的松紧而定）。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">框内偏移</span><span class="param-range">0 ~ 1 · 默认 0.5</span></div><div class="param-desc">取点在框内的位置：0 = 框顶，0.5 = 框中心，1 = 框底。与 Y 偏移叠加生效。</div><div class="param-tip">建议：与 Y 偏移二选一为主，避免两个都大幅调整导致瞄点跑到框外。</div></div>
+        </div>
+        <div class="section"><div class="section-title">六、自瞄：锁定与手感</div>
+            <div class="param"><div class="param-head"><span class="param-name">摆动幅度</span><span class="param-range">0 ~ 2 px · 默认 0</span></div><div class="param-desc">移动过程中叠加的上下微摆，让轨迹更像手。0 表示完全笔直。</div><div class="param-tip">建议：一般保持 0；想要自然感可以给 1。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">预判倍率</span><span class="param-range">0 ~ 2 · 默认 0.70</span></div><div class="param-desc">按目标速度提前瞄准的强度：1.0 表示按目标速度提前一个采样周期。</div><div class="param-tip">建议：打移动靶追不上就加大；打静止目标抖动就减小到 0。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">锁定射线</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">在准心与锁定目标之间画一条连线，方便确认当前锁的是谁。</div><div class="param-tip">建议：调试目标切换时打开，平时可以关掉减少干扰。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">丢帧容忍</span><span class="param-range">0 ~ 10 帧 · 默认 2</span></div><div class="param-desc">目标短暂消失（遮挡、检测抖动）时，继续朝它最后位置瞄准的帧数。</div><div class="param-tip">建议：频繁因为一闪而丢瞄就加大；老是朝着空地瞄就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">锁框阈值</span><span class="param-range">0 ~ 1 · 默认 0.35</span></div><div class="param-desc">判断「这一个框还是刚才那个目标」的相似度下限（重叠度 IoU 与中心距离的加权分）。</div><div class="param-tip">建议：调低更「粘人」但可能粘错；调高更容易换目标。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">中心距离权重</span><span class="param-range">0 ~ 1 · 默认 0.30</span></div><div class="param-desc">上面那个相似度里，「中心越近越算同一个」的权重。</div><div class="param-tip">建议：目标密集、容易串目标时加大；目标快速横移时减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">移动平滑</span><span class="param-range">0 ~ 0.95 · 默认 0.35</span></div><div class="param-desc">每帧移动做指数平滑（历史值占比）。越大越丝滑，但延迟越明显。</div><div class="param-tip">建议：画面抖、轨迹毛刺就加大；觉得「跟不上手」就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">死区保持帧</span><span class="param-range">0 ~ 30 帧 · 默认 3</span></div><div class="param-desc">进入收敛阈值后，连续多少帧保持不动才松手。</div><div class="param-tip">建议：松手太早（准心一顿一顿）就加大；想更快松开就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">边界回中</span><span class="param-range">0 ~ 1 · 默认 0.25</span></div><div class="param-desc">触点碰到瞄准区边界时，往瞄准区中心拉回的比例。<br>说明：现在触边会先「抬起重按」（见下方说明），这个参数基本已被取代，保留用于兼容旧配置。</div><div class="param-tip">建议：通常无需调整。</div></div>
+        </div>
+        <div class="section"><div class="section-title">七、自瞄：类别</div>
+            <div class="param"><div class="param-head"><span class="param-name">目标类别</span><span class="param-range">勾选列表 · 全不选 = 全部</span></div><div class="param-desc">哪些类别参与自瞄。多类别模型（例如 0:body / 1:head）可以只让 head 参与。</div><div class="param-tip">建议：只想锁头就只勾 head；全都不勾等于不限制。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">优先瞄准</span><span class="param-range">无 / 各分类 · 默认 无</span></div><div class="param-desc">同时存在多个目标时，优先锁定哪个类别；选「无」则按分数（距离与置信度综合）挑。</div><div class="param-tip">建议：身体和头同时出现、想优先锁头时选 head。</div></div>
+        </div>
+        <div class="section"><div class="section-title">八、扳机</div>
+            <div class="param"><div class="param-head"><span class="param-name">自动扳机</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">准心落在目标上时自动点击开火。</div><div class="param-tip">建议：先确认「区域设置」里的开火区位置正确。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">反应速度</span><span class="param-range">10 ~ 500 ms · 默认 100</span></div><div class="param-desc">从判定命中到按下开火的延迟，同时也是两次开火的节流间隔。</div><div class="param-tip">建议：想要更跟手就减小；误触发多就加大。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">冷却时间</span><span class="param-range">10 ~ 1000 ms · 默认 200</span></div><div class="param-desc">两次点击之间的最短间隔，避免连点过快。</div><div class="param-tip">建议：单发武器调大，连发武器调小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">向上波动</span><span class="param-range">0 ~ 15 ms · 默认 3</span></div><div class="param-desc">在开火时机上随机加上一点抖动。</div><div class="param-tip">建议：两项都设 0 时机最固定；有点随机更像手。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">向下波动</span><span class="param-range">0 ~ 15 ms · 默认 3</span></div><div class="param-desc">同上，随机减去的抖动。</div><div class="param-tip">建议：与「向上波动」配合使用。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">触摸时间</span><span class="param-range">1 ~ 50 ms · 默认 10</span></div><div class="param-desc">一次点击按住多久。太短游戏可能收不到这次输入。</div><div class="param-tip">建议：游戏里点不动、偶尔空枪就加大到 20~30。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">自动急停</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">开火前先松开摇杆区域的手指，避免「边走边打」导致人物停住或准心飘。</div><div class="param-tip">建议：用摇杆移动、又希望开火时站定的场景打开。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">吸附式扳机</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">准心还没进框，但离框已经很近时就开火（配合自瞄的收尾动作）。</div><div class="param-tip">建议：觉得扳机总是慢半拍时打开；误伤旁边的目标就关闭。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">吸附检测框距离</span><span class="param-range">20 ~ 500 px · 默认 180</span></div><div class="param-desc">只有打开「吸附式扳机」才显示。离框多近算「够近」。</div><div class="param-tip">建议：先给 120~180，误触发就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">Y 偏移（触发）</span><span class="param-range">−2 ~ 0 · 默认 0</span></div><div class="param-desc">开火判定使用的点相对框内的垂直位置（负数往上）。<br>多类别模型可按类别分别设置。</div><div class="param-tip">建议：往 −0.3 左右调，等于「准心到上半身就开火」，比打中心更早开火。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">触发类别</span><span class="param-range">勾选列表 · 全不选 = 全部</span></div><div class="param-desc">哪些类别允许自动开火。</div><div class="param-tip">建议：只想对头部自动开火时只勾 head。</div></div>
+        </div>
+        <div class="section"><div class="section-title">九、模型</div>
+            <div class="param"><div class="param-head"><span class="param-name">模型选择</span><span class="param-range">列表 · 当前项高亮</span></div><div class="param-desc">点一下立刻切换模型，推理会重启一次。</div><div class="param-tip">建议：先用 192 的小模型调手感，稳定后再换 256。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">检测置信度</span><span class="param-range">0.1 ~ 0.9 · 默认 0.50</span></div><div class="param-desc">低于这个分数的检测框直接丢弃。</div><div class="param-tip">建议：漏检多就降低（0.35~0.45）；误检多就提高（0.6~0.7）。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">卡尔曼预测</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">给每个目标建立轨迹，用卡尔曼滤波平滑位置并预测，短暂丢框时还能继续跟。</div><div class="param-tip">建议：画面抖动大、目标常被遮挡时打开。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">丢失容忍帧</span><span class="param-range">0 ~ 30 帧 · 默认 5</span></div><div class="param-desc">轨迹连续多少帧没有检测结果就删除。</div><div class="param-tip">建议：目标频繁闪现就加大；幽灵框多就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">过程噪声</span><span class="param-range">0 ~ 500 · 默认 70</span></div><div class="param-desc">越大越认为目标能突然变向：跟得快，但更容易抖。</div><div class="param-tip">建议：急停急转多就加大，稳定移动就减小。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">测量噪声</span><span class="param-range">1 ~ 500 · 默认 110</span></div><div class="param-desc">越大越不相信检测框：输出更平滑，但滞后更多。</div><div class="param-tip">建议：检测框跳得厉害就加大。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">框平滑</span><span class="param-range">0 ~ 1 · 默认 0.60</span></div><div class="param-desc">框的位置与尺寸的平滑强度。</div><div class="param-tip">建议：框边缘一直抖就加大。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">匹配 IoU</span><span class="param-range">0 ~ 1 · 默认 0.20</span></div><div class="param-desc">新检测框与已有轨迹重叠度超过多少才算同一个目标。</div><div class="param-tip">建议：串目标（两个目标互换轨迹）就加大。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">充电口朝向</span><span class="param-range">自动 / 右侧 / 左侧 · 默认 自动</span></div><div class="param-desc">告诉程序你的充电口在手机哪一侧，用于校正触点方向。</div><div class="param-tip">建议：游戏横屏时充电口在右手侧就选「右侧」，拿反了触点会镜像偏移。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">充电口朝向</span><span class="param-range">自动 / 右侧 / 左侧 · 默认 自动</span></div><div class="param-desc">告诉程序你的充电口在手机哪一侧，用于校正触点方向。选错了会导致触点在屏幕上镜像偏移。</div><div class="param-tip">建议：游戏横屏时充电口在右手侧就选「右侧」，反之选「左侧」。</div></div>
+        </div>
+        <div class="section"><div class="section-title">十、系统</div>
+            <div class="param"><div class="param-head"><span class="param-name">显示截取范围</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">把屏幕中央用于推理的截取区域画出来。</div><div class="param-tip">建议：调「截取范围」时打开，调完可关。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">截取范围</span><span class="param-range">50 ~ 800 px · 默认 300</span></div><div class="param-desc">只截取屏幕中央这么大一块做推理。范围越小越快，但视野越窄、更容易漏目标。</div><div class="param-tip">建议：卡顿就减小（200~260）；漏目标就加大（350~400）。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">显示检测框</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">画出检测框。</div><div class="param-tip">建议：调试模型时打开。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">显示中心点</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">画出准心/中心点。</div><div class="param-tip">建议：对枪位校准有帮助。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">录屏</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">H.265 编码、60 帧，保存到 Pictures/Screenshots。</div><div class="param-tip">建议：复盘误判时很有用，平时关掉省性能。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">自动保存数据集</span><span class="param-range">开 / 关 · 默认关</span></div><div class="param-desc">检测到目标时自动截图并生成 YOLO 标注，存到应用外部存储，用来自己训练/微调模型。</div><div class="param-tip">建议：只在实际对局中短时间开启，会持续占用存储。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">输入测试</span><span class="param-range">按钮</span></div><div class="param-desc">在屏幕中心画一个圆，验证触摸注入链路是否正常。</div><div class="param-tip">建议：怀疑触点偏移时先点这个。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">区域设置</span><span class="param-range">按钮</span></div><div class="param-desc">进入开火 / 触发 / 瞄准 / 开镜 / 摇杆区域的配置界面。</div><div class="param-tip">建议：首次使用时必须配置，否则触点位置不正确。</div></div>
+        </div>
+        <div class="section"><div class="section-title">十一、区域设置</div>
+            <div class="param"><div class="param-head"><span class="param-name">开火区</span><span class="param-range">点击位置</span></div><div class="param-desc">自动扳机点击的位置范围。放哪就在哪开枪。</div><div class="param-tip">建议：放在屏幕中下部、不会被 UI 遮挡的位置。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">触发区</span><span class="param-range">物理手指区域</span></div><div class="param-desc">物理手指必须按在这里，自瞄/压枪/自动扳机才被允许。</div><div class="param-tip">建议：放在你平时架枪时手指自然停留的位置。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">瞄准区</span><span class="param-range">虚拟手指活动范围</span></div><div class="param-desc">自瞄移动时虚拟手指可活动的矩形。触到边缘会抬起重按继续（见下）。</div><div class="param-tip">建议：太小会频繁重按，太大会让转向角度变粗。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">开镜区</span><span class="param-range">区域配置项</span></div><div class="param-desc">与触发区共同决定「开镜状态下才激活」的判断。</div><div class="param-tip">建议：玩狙击、需要开镜才辅助时配置。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">摇杆范围</span><span class="param-range">区域配置项</span></div><div class="param-desc">摇杆所在区域，配合「自动急停」在开火前松开这根手指。</div><div class="param-tip">建议：用摇杆移动时配置。</div></div>
+        </div>
+        <div class="section"><div class="section-title">十二、自动调参（测试）</div>
+            <div class="param"><div class="param-head"><span class="param-name">它能做什么</span><span class="param-range"></span></div><div class="param-desc">在靶场里自动搜索更稳的自瞄参数。程序会反复「故意把准心甩开一点、再让它自己拉回来」，记录误差曲线，按收敛速度、稳态误差、抖动幅度、掉锁次数算一个分数，分数越低越稳。</div><div class="param-tip">建议：</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">会自动调整的参数</span><span class="param-range"></span></div><div class="param-desc">只调这三个：<br>• Kp（速度）0.06 ~ 0.28<br>• 移动平滑 0.15 ~ 0.85<br>• 采样周期 8 ~ 20ms<br>一共 30 步（基线 + 扫 Kp + 扫平滑 + 扫采样 + 细化 + 复测）。</div><div class="param-tip">建议：</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">不会自动调整的参数（需自己设）</span><span class="param-range"></span></div><div class="param-desc">Ki、Kd、收敛阈值、死区保持帧、边界回中、贝塞尔三项、预判倍率、摆动幅度、瞄准部位（框内偏移）、检测置信度、模型选择、截取范围、扳机全部参数、卡尔曼全部参数、区域设置。<br>这些在调参过程中保持你当前的值不变。</div><div class="param-tip">建议：</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">调参前必须设好</span><span class="param-range"></span></div><div class="param-desc">1. 算法模式 = PID（贝塞尔不用 Kp，调了等于没调）<br>2. 按住激发 = 关闭（没人按触发区，自瞄不会动）<br>3. 吸附部位先选「胸部」（评分按检测框中心算，选头/腿会让误差虚高）<br>4. 预判倍率调 0<br>5. 模型、置信度、截取范围固定不动，中途别改</div><div class="param-tip">建议：</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">使用步骤</span><span class="param-range"></span></div><div class="param-desc">1. 进训练场，把静止靶放在准心附近<br>2. 打开自瞄，确认触摸服务已连接<br>3. 悬浮菜单 → 系统 → 点「自动调参（测试）」<br>4. 按钮下方会出现进度卡片，卡片里有「头部 / 胸部 / 腿部」，建议选胸部<br>5. 卡片显示：当前在测什么、第 N/30 步、预计剩余时间<br>6. 卡片里可「暂停 / 继续」；「停止」不会写入半成品结果<br>7. 完成后自动应用并保存最优参数</div><div class="param-tip">建议：</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">过程中会自动处理的情况</span><span class="param-range"></span></div><div class="param-desc">• 每组开始前等目标出现（最多 3 秒），保证每组起点一致<br>• 丢锁率过高视为「甩飞意外」，该组重测一次<br>• 连续 3 次找不到目标会停止并提示把靶子放回准心附近<br>• 调参期间请勿切回主页或切换模型，会打断测量</div><div class="param-tip">建议：</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">结果怎么用</span><span class="param-range"></span></div><div class="param-desc">调出的参数只在「当前机型 + 当前游戏灵敏度 + 当前模型」下最优。换灵敏度、换模型、换游戏建议重调；若觉得偏慢或偏冲，可在结果基础上把 Kp 手动加减 0.02。</div><div class="param-tip">建议：</div></div>
+        </div>
+        <div class="section"><div class="section-title">十三、调参速查表</div>
+            <div class="param"><div class="param-head"><span class="param-name">准心追不上、明显落后</span></div><div class="param-desc">Kp ↑、预判倍率 ↑、移动平滑 ↓</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">准心过冲、画圈、抖动</span></div><div class="param-desc">Kp ↓、Kd ↑、移动平滑 ↑、采样周期 ↑</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">总是差一点点不重合</span></div><div class="param-desc">收敛阈值 ↑、Kd ↑（Ki 慎调）</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">准心一顿一顿</span></div><div class="param-desc">死区保持帧 ↑、移动平滑 ↑</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">贴着目标边缘来回蹭</span></div><div class="param-desc">收敛阈值 ↑；瞄准区画大一些</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">老是锁错人/串目标</span></div><div class="param-desc">锁框阈值 ↑、中心距离权重 ↑、优先瞄准</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">自动扳机反应慢</span></div><div class="param-desc">反应速度 ↓、冷却 ↓、打开吸附式扳机</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">自动扳机误开火</span></div><div class="param-desc">反应速度 ↑、冷却 ↑、吸附距离 ↓、触发类别收窄</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">手机卡、掉帧</span></div><div class="param-desc">截取范围 ↓、检测置信度 ↑、换更小的模型</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">触点在屏幕上整体偏移</span></div><div class="param-desc">检查「充电口朝向」与「区域设置」</div></div>
+        </div>
+        <div class="section"><div class="section-title">十四、术语说明</div>
+            <div class="param"><div class="param-head"><span class="param-name">Kp / Ki / Kd</span></div><div class="param-desc">PID 控制器的三个系数。Kp 管「跟多快」，Ki 管「补掉长期的小偏差」，Kd 管「别冲过头」。三者互相牵制，一次只改一个。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">PID</span></div><div class="param-desc">一种按「误差 → 修正 → 再测误差」循环逼近目标的控制算法。这里每个采样周期算一次。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">贝塞尔曲线</span></div><div class="param-desc">用两个控制点画出的平滑曲线，用来让一段移动路径有弧度，而不是直线冲刺。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">IoU</span></div><div class="param-desc">两个框的重叠程度（交集 ÷ 并集），1 表示完全重合。用于判断「是不是同一个目标」。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">卡尔曼滤波</span></div><div class="param-desc">用「上一次的状态 + 这一次的观测」推算目标现在最可能在哪，能平滑抖动并预测下一步。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">收敛 / 死区</span></div><div class="param-desc">误差小到一定程度就认为「已经对准」，进入死区保持几帧再松手，避免一直微调。</div></div>
+            <div class="param"><div class="param-head"><span class="param-name">触边重按</span></div><div class="param-desc">虚拟手指顶到瞄准区边缘时，程序会抬起手指、从区域内侧重按，让这一拖动重新有行程，避免「卡在边缘 + 高频微抖」。</div></div>
+        </div>
+        <div class="section"><div class="section-title">十五、调参顺序建议</div>
+            <div class="param"><div class="param-desc">1. 先配好「系统 → 区域设置」和「充电口朝向」，否则后面所有手感都会错位。<br>
+2. 关掉自瞄、只开检测框，确认模型能稳定框住目标。<br>
+3. 打开自瞄，先只调 Kp 与收敛阈值，找到「跟得上且不抖」的区间。<br>
+4. 需要更稳再加 Kd，需要补掉长期的小偏差再加一点 Ki。<br>
+5. 打移动靶再回头调预判倍率；打头再调 Y 偏移 / 框内偏移。<br>
+6. 最后再开自动扳机，从保守的「反应速度 150 ms、冷却 250 ms」开始收紧。</div></div>
+            <div class="param"><div class="param-desc">每次只改一个参数，改完打几枪再判断，比一次改五个更容易找到手感。</div></div>
+        </div>
+    </div>
+    <div class="footer">
+        <button class="btn" type="button" onclick="closeManual()">关闭</button>
+    </div>
+</div>
+<script>
+    function closeManual() {
+        if (window.ManualHost && typeof window.ManualHost.close === "function") {
+            window.ManualHost.close();
+        }
+    }
+</script>
+</body>
+</html>

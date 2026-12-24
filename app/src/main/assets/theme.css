@@ -1,0 +1,119 @@
+/*
+ * 大肥鱼统一主题。
+ * 每个页面原本各自定义 --card / --primary-soft / --line 等变量，这里统一覆盖，卡片、菜单行、
+ * 按钮与输入框就一起变成同一种透明淡蓝底，不需要逐个页面改样式。
+ */
+:root {
+    --card: rgba(30, 91, 255, 0.09);
+    --primary-soft: rgba(30, 91, 255, 0.16);
+    --line: rgba(30, 91, 255, 0.16);
+    --bg: #edf2ff;
+    --text-main: #14306b;
+    --text-sub: rgba(20, 48, 107, 0.68);
+}
+
+body {
+    color: var(--text-main);
+}
+
+/* 卡片与列表行 */
+.card,
+.menu-row,
+.menu-list,
+.item,
+.chip,
+.field,
+.version-card,
+.notice,
+.section {
+    background: rgba(30, 91, 255, 0.08);
+    border-color: rgba(30, 91, 255, 0.16);
+}
+
+/* 次级按钮与图标按钮 */
+.ghost-btn,
+.btn-secondary,
+.icon-btn,
+.close-btn,
+.import-btn,
+.link-btn {
+    background: rgba(30, 91, 255, 0.10);
+    border-color: rgba(30, 91, 255, 0.18);
+    color: #14306b;
+}
+
+/* 主按钮 */
+.primary-btn,
+.btn-primary {
+    background: rgba(30, 91, 255, 0.86);
+    color: #ffffff;
+}
+
+/* 输入框 */
+input:not([type="checkbox"]):not([type="radio"]),
+.ai-input,
+textarea {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(30, 91, 255, 0.20);
+    color: #14306b;
+}
+
+/* 弹窗外壳：淡蓝、近乎不透明，保证长文本可读 */
+.dialog {
+    background: rgba(244, 248, 255, 0.97);
+    border-color: rgba(30, 91, 255, 0.16);
+}
+
+.menu-icon {
+    color: #1E5BFF;
+}
+
+/* 角色立绘：贴卡片右下角，不挡内容（内容区自行留出右边距） */
+.card-art {
+    position: absolute;
+    right: -6px;
+    bottom: -10px;
+    width: 108px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* 页面右下角的装饰立绘：放在空白处，不压列表 */
+.page-art {
+    position: absolute;
+    right: 14px;
+    bottom: 96px;
+    width: 124px;
+    height: auto;
+    pointer-events: none;
+    user-select: none;
+}
+
+/*
+ * 设置页：分组只留标题，不再套一层外框；每个选项各自是一张卡片，选项之间留 10 的间距。
+ */
+#settingsPage .menu-list {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#settingsPage .menu-row {
+    background: rgba(30, 91, 255, 0.08);
+    border: 1px solid rgba(30, 91, 255, 0.16);
+    border-bottom: none;
+    border-radius: 18px;
+}
+
+/* 页面作为定位容器，装饰立绘才不会跑到顶栏上 */
+#homePage,
+#settingsPage,
+#aiPage {
+    position: relative;
+}

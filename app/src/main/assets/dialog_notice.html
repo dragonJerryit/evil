@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>公告</title>
+    <style>
+        :root { color-scheme: light; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body { margin: 0; background: transparent; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #14306b; }
+        body { padding: 16px; }
+        .dialog { background: #f7f8fc; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); }
+        .header { padding: 20px 20px 8px; }
+        .title { font-size: 20px; font-weight: 800; }
+        .sub { margin-top: 4px; font-size: 12px; color: rgba(20, 48, 107, 0.6); }
+        .scroll { max-height: 56vh; overflow-y: auto; padding: 4px 16px 12px; }
+        .card { background: rgba(30, 91, 255, 0.08); border: 1px solid rgba(30, 91, 255, 0.16); border-radius: 18px; padding: 14px 16px; }
+        .text { font-size: 14px; line-height: 1.85; color: #253858; white-space: pre-wrap; word-break: break-word; }
+        .footer { padding: 6px 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+        .btn { width: 100%; border: none; border-radius: 16px; padding: 15px 16px; font-size: 15px; font-weight: 700; background: #1E5BFF; color: #fff; }
+        .btn-row { display: flex; gap: 10px; }
+        .btn-ghost { flex: 1; background: rgba(30, 91, 255, 0.10); border: 1px solid rgba(30, 91, 255, 0.18); color: #14306b; font-size: 13px; padding: 12px 8px; }
+    </style>
+</head>
+<body>
+<div class="dialog">
+    <div class="header">
+        <div class="title">公告</div>
+        <div class="sub">来自大肥鱼官方</div>
+    </div>
+    <div class="scroll">
+        <div class="card"><div class="text" id="noticeText">加载中…</div></div>
+    </div>
+    <div class="footer">
+        <button class="btn" type="button" onclick="closeNotice()">我知道了</button>
+        <div class="btn-row">
+            <button class="btn btn-ghost" type="button" onclick="openQq()">QQ 群</button>
+            <button class="btn btn-ghost" type="button" onclick="openTg()">TG 频道</button>
+        </div>
+    </div>
+</div>
+<script>
+    function call(method) {
+        if (window.NoticeHost && typeof window.NoticeHost[method] === "function") {
+            window.NoticeHost[method]();
+        }
+    }
+    function closeNotice() { call("close"); }
+    function openQq() { call("qq"); }
+    function openTg() { call("tg"); }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        if (window.NoticeHost && typeof window.NoticeHost.onPageReady === "function") {
+            window.NoticeHost.onPageReady();
+        }
+    });
+
+    window.renderNotice = function (text) {
+        const target = document.getElementById("noticeText");
+        if (target) target.textContent = text || "";
+    };
+</script>
+</body>
+</html>

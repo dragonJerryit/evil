@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>更新日志</title>
+    <style>
+        :root {
+            --primary: #5b67f0;
+            --primary-soft: #eef0ff;
+            --bg: #f7f8fc;
+            --card: #ffffff;
+            --text-main: #1f2937;
+            --text-sub: #6b7280;
+            --line: #e5e7eb;
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            margin: 0;
+            background: transparent;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: var(--text-main);
+        }
+        body { padding: 16px; }
+        .dialog {
+            background: var(--bg);
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+        }
+        .header {
+            padding: 20px 20px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+        .close-btn {
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 18px;
+            background: #fff;
+            color: var(--text-sub);
+            font-size: 20px;
+        }
+        .content {
+            padding: 0 20px 20px;
+            max-height: 78vh;
+            overflow-y: auto;
+        }
+        .intro {
+            margin: 0 0 14px;
+            color: var(--text-sub);
+            font-size: 13px;
+        }
+        .item {
+            background: var(--card);
+            border: 1px solid rgba(229, 231, 235, 0.7);
+            border-radius: 20px;
+            padding: 16px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+            margin-bottom: 14px;
+        }
+        .version {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .date {
+            margin-top: 4px;
+            font-size: 12px;
+            color: var(--text-sub);
+        }
+        .lines {
+            margin: 12px 0 0;
+            padding-left: 18px;
+            line-height: 1.75;
+            color: var(--text-main);
+            font-size: 14px;
+        }
+        .footer {
+            padding: 0 20px 20px;
+        }
+        .primary-btn {
+            width: 100%;
+            border: none;
+            border-radius: 16px;
+            padding: 15px 16px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 14px 28px rgba(91, 103, 240, 0.25);
+        }
+    </style>
+    <style>
+        .section-label {
+            margin: 12px 0 4px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #1E5BFF;
+            letter-spacing: 0.5px;
+        }
+    </style>
+    <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+<div class="dialog">
+    <div class="header">
+        <div class="title">更新日志</div>
+        <button class="close-btn" type="button" onclick="closeDialog()">×</button>
+    </div>
+    <div class="content">
+        <p class="intro">以下内容延续当前项目已有的更新记录。</p>
+        <div class="item">
+            <div class="version">v1.02.95</div>
+            <div class="date">2026-11-27</div>
+            <div class="section-label">新增</div>
+            <ul class="lines">
+                <li>使用文档新增「自动调参」教程：会调整哪些参数、哪些需要自己设置、使用步骤与注意事项</li>
+                <li>公益广告新增第二套内容（宝贝回家 · 公益寻亲），每次启动随机展示一套，并避免连续重复</li>
+            </ul>
+        </div>
+        <div class="item">
+            <div class="version">v1.02.94</div>
+            <div class="date">2026-11-27</div>
+            <div class="section-label">新增</div>
+            <ul class="lines">
+                <li>新增「自动调参」（测试，悬浮菜单 → 系统）：在靶场自动搜索更稳的 Kp / 移动平滑 / 采样周期</li>
+                <li>调参过程有进度显示：当前步骤、第 N/30 步、预计剩余时间</li>
+                <li>支持暂停 / 继续 / 停止，停止不会写入半成品参数</li>
+                <li>调参前可选择吸附部位：头部 / 胸部 / 腿部</li>
+                <li>目标丢失会等待并根据情况重测，连续失败自动停止，避免无效数据</li>
+                <li>主页新增模型状态常驻显示，加载过程中「启动」按钮不可点击</li>
+            </ul>
+            <div class="section-label">修复</div>
+            <ul class="lines">
+                <li>修复主页与悬浮窗重复初始化模型导致的不识别、突然卡顿</li>
+                <li>修复欢迎语音重复播放</li>
+                <li>修复「模型加载成功」提示延迟弹出</li>
+                <li>修复自动调参按钮与区域设置按钮排版粘连</li>
+            </ul>
+        </div>
+        <div class="item">
+            <div class="version">v1.02.92</div>
+            <div class="date">2026-11-26</div>
+            <div class="section-label">界面</div>
+            <ul class="lines">
+                <li>重做整体界面：去掉外层圆角卡片，改为全屏布局，内容居中限宽</li>
+                <li>底部导航改为「液态玻璃」胶囊样式，新增主页 / DeepSeek / 设置图标</li>
+                <li>新增「主题设置」页面：内置大肥鱼壁纸、默认淡蓝、自定义壁纸，可调节壁纸遮盖强度</li>
+                <li>新增使用文档</li>
+                <li>新增启动页</li>
+                <li>进入主页自动播放欢迎语音（主题设置里可开关）</li>
+                <li>主题设置新增：启动页开关、公益广告页开关、主页语音开关、自动弹出公告开关</li>
+                <li>每次打开固定进入主页，不再沿用上次停留的页面</li>
+            </ul>
+            <div class="section-label">修复</div>
+            <ul class="lines">
+                <li>修复瞄点顶到瞄准区边缘时卡死、高频微抖的问题（改为触边抬起重按）</li>
+                <li>修复横屏排版错位、底部功能被导航栏遮挡、滚动不到底</li>
+            </ul>
+        </div>
+        <div class="item"><div class="version">v1.0.1</div><div class="date">2026-06-21</div><ul class="lines"><li>修复优化多处 bug</li><li>支持联发科 / 天玑 调用 NPU</li><li>优化悬浮窗，可缩放拖动</li><li>优化 PID 控制算法与自瞄算法</li><li>完善触摸协议 B</li></ul></div>
+        <div class="item"><div class="version">v1.0.0</div><div class="date">2026-06-20</div><ul class="lines"><li>AI 目标检测，支持骁龙 QNN 硬件加速 非晓龙CPU推理</li><li>自瞄模式，智能追踪目标</li><li>扳机模式，精准触发射击</li><li>多精度模型可选</li></ul></div>
+    </div>
+    <div class="footer">
+        <button class="primary-btn" type="button" onclick="closeDialog()">关闭</button>
+    </div>
+</div>
+<script>
+    function closeDialog() {
+        if (window.DialogHost && typeof window.DialogHost.close === "function") {
+            window.DialogHost.close();
+        }
+    }
+</script>
+</body>
+</html>

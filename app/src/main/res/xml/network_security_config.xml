@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- 微验接口是明文 HTTP，只对这一组域名放开，其它仍然强制 HTTPS -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">wy.llua.cn</domain>
+        <domain includeSubdomains="true">llua.cn</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">shp.qpic.cn</domain>
+        <domain includeSubdomains="true">qpic.cn</domain>
+    </domain-config>
+</network-security-config>

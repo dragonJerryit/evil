@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <!-- 启动页底色：系统启动窗口也用这个色，避免先闪一下白屏 -->
+    <color name="splash_background">#FF070C18</color>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+ 的系统启动画面无法关闭，但可以把图标设为透明、底色设成和启动页一致：
+         用户看到的就是「一片深色」直接接到自己的启动页，等价于没有系统启动画面。 -->
+    <style name="Theme.YoloTouchHelp.Splash" parent="Theme.YoloTouchHelp">
+        <item name="android:windowBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenBackground">@color/splash_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_blank</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+        <item name="android:windowDisablePreview">true</item>
+    </style>
+</resources>
